@@ -74,14 +74,16 @@ export function StroopEffect({ onComplete }: Props) {
 			</div>
 
 			<div className="flex gap-1">
-				{Array.from({ length: total }).map((_, i) => (
-					<div
-						key={`stroop-${i}`}
-						className={`h-2 w-6 rounded-full transition-colors ${
-							i < current ? "bg-green-500" : "bg-zinc-800"
-						}`}
-					/>
-				))}
+				{Array.from({ length: total }, (_, i) => `stroop-${i}`).map(
+					(key, i) => (
+						<div
+							key={key}
+							className={`h-2 w-6 rounded-full transition-colors ${
+								i < current ? "bg-green-500" : "bg-zinc-800"
+							}`}
+						/>
+					),
+				)}
 			</div>
 
 			<p className="text-xs text-zinc-600">

@@ -144,10 +144,14 @@ export function OptionsPage() {
 						<div className="space-y-4">
 							<div className="grid grid-cols-2 gap-4">
 								<div className="space-y-1.5">
-									<label className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+									<label
+										htmlFor="llm-provider"
+										className="text-xs font-medium uppercase tracking-wide text-zinc-500"
+									>
 										Provider
 									</label>
 									<input
+										id="llm-provider"
 										type="text"
 										value={llmProvider}
 										onChange={(e) => setLlmProvider(e.target.value)}
@@ -157,10 +161,14 @@ export function OptionsPage() {
 									/>
 								</div>
 								<div className="space-y-1.5">
-									<label className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+									<label
+										htmlFor="llm-model"
+										className="text-xs font-medium uppercase tracking-wide text-zinc-500"
+									>
 										Model Name
 									</label>
 									<input
+										id="llm-model"
 										type="text"
 										value={llmModel}
 										onChange={(e) => setLlmModel(e.target.value)}
@@ -172,10 +180,14 @@ export function OptionsPage() {
 							</div>
 
 							<div className="space-y-1.5">
-								<label className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+								<label
+									htmlFor="llm-base-url"
+									className="text-xs font-medium uppercase tracking-wide text-zinc-500"
+								>
 									Base API URL
 								</label>
 								<input
+									id="llm-base-url"
 									type="text"
 									value={llmBaseUrl}
 									onChange={(e) => setLlmBaseUrl(e.target.value)}
@@ -186,11 +198,15 @@ export function OptionsPage() {
 							</div>
 
 							<div className="space-y-1.5">
-								<label className="text-xs font-medium uppercase tracking-wide text-zinc-500">
+								<label
+									htmlFor="llm-api-key"
+									className="text-xs font-medium uppercase tracking-wide text-zinc-500"
+								>
 									API Key
 								</label>
 								<div className="relative">
 									<input
+										id="llm-api-key"
 										type={showApiKey ? "text" : "password"}
 										value={llmApiKey}
 										onChange={(e) => setLlmApiKey(e.target.value)}

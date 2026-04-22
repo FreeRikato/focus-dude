@@ -65,9 +65,9 @@ export function NumberSequence({ onComplete }: Props) {
 			</div>
 
 			<div className="flex gap-1">
-				{Array.from({ length: 10 }).map((_, i) => (
+				{Array.from({ length: 10 }, (_, i) => `progress-${i}`).map((key, i) => (
 					<div
-						key={`progress-${i}`}
+						key={key}
 						className={`h-2 w-6 rounded-full transition-colors ${
 							i < next - 1 ? "bg-fuchsia-500" : "bg-zinc-800"
 						}`}
