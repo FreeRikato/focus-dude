@@ -1,17 +1,17 @@
-import { useState, useEffect } from 'react'
-import { getStorage } from '../utils/storage'
-import type { StorageSchema } from '../types'
+import { useEffect, useState } from "react";
+import type { StorageSchema } from "../types";
+import { getStorage } from "../utils/storage";
 
 export function useStats() {
-  const [stats, setStats] = useState<StorageSchema['stats'] | null>(null)
-  const [loading, setLoading] = useState(true)
+	const [stats, setStats] = useState<StorageSchema["stats"] | null>(null);
+	const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    getStorage().then((s) => {
-      setStats(s.stats)
-      setLoading(false)
-    })
-  }, [])
+	useEffect(() => {
+		getStorage().then((s) => {
+			setStats(s.stats);
+			setLoading(false);
+		});
+	}, []);
 
-  return { stats, loading }
+	return { stats, loading };
 }
