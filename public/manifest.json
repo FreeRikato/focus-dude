@@ -1,41 +1,42 @@
 {
-  "manifest_version": 3,
-  "name": "Focus Bitch",
-  "version": "1.0.0",
-  "description": "Block distracting sites with micro-friction challenges. Get back to work.",
-  "action": {
-    "default_popup": "index.html",
-    "default_title": "Focus Bitch",
-    "default_icon": {
-      "16": "icon-16.png",
-      "32": "icon-32.png",
-      "48": "icon-48.png"
-    }
-  },
-  "background": {
-    "service_worker": "background.js",
-    "type": "module"
-  },
-  "permissions": [
-    "storage",
-    "activeTab",
-    "tabs",
-    "webNavigation"
-  ],
-  "host_permissions": [
-    "http://*/*",
-    "https://*/*"
-  ],
-  "web_accessible_resources": [
-    {
-      "resources": ["challenge.html", "assets/*", "favicon.svg"],
-      "matches": ["<all_urls>"]
-    }
-  ],
-  "icons": {
-    "16": "icon-16.png",
-    "32": "icon-32.png",
-    "48": "icon-48.png",
-    "128": "icon-128.png"
-  }
+	"manifest_version": 3,
+	"name": "Focus Bitch",
+	"version": "1.0.0",
+	"description": "Block distracting sites with micro-friction challenges. Get back to work.",
+	"action": {
+		"default_popup": "index.html",
+		"default_title": "Focus Bitch",
+		"default_icon": {
+			"16": "icon-16.png",
+			"32": "icon-32.png",
+			"48": "icon-48.png"
+		}
+	},
+	"options_ui": {
+		"page": "options.html",
+		"open_in_tab": true
+	},
+	"background": {
+		"service_worker": "background.js",
+		"type": "module"
+	},
+	"permissions": ["storage", "activeTab", "tabs", "webNavigation"],
+	"host_permissions": ["http://*/*", "https://*/*"],
+	"web_accessible_resources": [
+		{
+			"resources": [
+				"challenge.html",
+				"options.html",
+				"assets/*",
+				"favicon.svg"
+			],
+			"matches": ["<all_urls>"]
+		}
+	],
+	"icons": {
+		"16": "icon-16.png",
+		"32": "icon-32.png",
+		"48": "icon-48.png",
+		"128": "icon-128.png"
+	}
 }
